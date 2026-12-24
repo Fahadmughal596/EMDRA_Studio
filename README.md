@@ -71,6 +71,8 @@ The page opens on the EMDRA logo. When a visitor scrolls, the screen stays fixed
 │   └── showcase.json    Floor plan text, before and after photos, client review
 ├── admin/          Admin panel (Decap CMS, email sign-in)
 │   ├── index.html       Opens the panel at /admin
+│   ├── admin.css        EMDRA black and gold look for the panel
+│   ├── identity-theme.js  Same look for the email sign-in box
 │   └── config.yml       What the panel can edit, and where it saves
 ├── 404.html        Page shown for an address that doesn't exist
 ├── netlify.toml    Netlify settings: publish folder, security headers, image caching

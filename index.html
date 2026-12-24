@@ -186,7 +186,7 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
 // Invite and password-reset links from the admin panel open here, then go on to /admin/.
 (()=>{if(!/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))return;
 const s=document.createElement("script");s.src="https://identity.netlify.com/v1/netlify-identity-widget.js";
-s.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("login",()=>{location.href="/admin/"})};
+s.onload=()=>{const n=window.netlifyIdentity;if(n)n.on("login",()=>{location.href="/admin/"});const t=document.createElement("script");t.src="/admin/identity-theme.js";document.head.appendChild(t)};
 document.head.appendChild(s)})();
 </script>
 </head>

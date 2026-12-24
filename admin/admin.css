@@ -1,0 +1,41 @@
+/* EMDRA look for the admin panel (Decap CMS). Decap's own styles load after this file, so rules here use !important. */
+:root{--bk:#141213;--ink:#1b1816;--stone:#ebe6dc;--gold:#c8a35c;--gold2:#d9b673;--mut:rgba(235,230,220,.62)}
+body,button,input,select,textarea{font-family:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+body{background:var(--stone)!important}
+
+/* Sign-in page */
+section[class*="-StyledAuthenticationPage"]{position:relative;width:100%;min-height:100vh;height:auto!important;box-sizing:border-box;padding:60px 24px;gap:30px!important;color:var(--stone);background:radial-gradient(ellipse 70% 60% at 50% 42%,#26201a 0%,#141213 62%,#0b0a09 100%)!important}
+section[class*="-StyledAuthenticationPage"]::before{content:"";position:absolute;inset:22px;border:1px solid rgba(200,163,92,.2);pointer-events:none}
+section[class*="-StyledAuthenticationPage"] [class*="-CustomIconWrapper"]{width:min(360px,78vw)!important;margin:0!important;line-height:0}
+section[class*="-StyledAuthenticationPage"] [class*="-CustomIconWrapper"] img{display:block;width:100%;height:auto;opacity:1;filter:drop-shadow(0 10px 30px rgba(200,163,92,.12))}
+section[class*="-StyledAuthenticationPage"] [class*="-CustomIconWrapper"]::after{content:"Studio admin";display:block;margin-top:26px;font:500 12px/1 "Jost",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+section[class*="-StyledAuthenticationPage"] button[class*="-LoginButton"]{position:relative;height:54px!important;min-width:240px;padding:0 40px!important;margin:6px 0 0!important;border:1px solid var(--gold)!important;border-radius:0!important;background:var(--gold)!important;color:var(--bk)!important;box-shadow:none!important;font-size:0!important;justify-content:center;transition:background .25s,color .25s}
+section[class*="-StyledAuthenticationPage"] button[class*="-LoginButton"] > *{display:none!important}
+section[class*="-StyledAuthenticationPage"] button[class*="-LoginButton"]::after{content:"Sign in";font:500 13px/1 "Jost",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+section[class*="-StyledAuthenticationPage"] button[class*="-LoginButton"]:hover{background:transparent!important;color:var(--gold)!important}
+section[class*="-StyledAuthenticationPage"] button[class*="-LoginButton"][disabled]::after{content:"Signing in…"}
+section[class*="-StyledAuthenticationPage"] [class*="-GoBackButtonStyle"]{margin-top:4px!important;color:var(--mut)!important;text-decoration:none}
+section[class*="-StyledAuthenticationPage"] [class*="-GoBackButtonStyle"] *{color:inherit!important;fill:currentColor}
+section[class*="-StyledAuthenticationPage"] [class*="-GoBackButtonStyle"]:hover{color:var(--gold)!important}
+section[class*="-StyledAuthenticationPage"] [class*="-ErrorMessage"]{color:#f0a39a!important;text-align:center}
+section[class*="-StyledAuthenticationPage"] [class*="-AuthInput"]{background:var(--bk)!important;color:var(--stone)!important;border:1px solid rgba(235,230,220,.2)!important;border-radius:0!important}
+[class*="-NetlifyCreditIcon"],[class*="-DecapLogoIcon"]{display:none!important}
+
+/* Top bar */
+header[class*="-AppHeader"]{background:var(--bk)!important;box-shadow:0 1px 0 rgba(200,163,92,.35)!important}
+header[class*="-AppHeader"] a,header[class*="-AppHeader"] button{color:var(--mut)!important}
+header[class*="-AppHeader"] a:hover,header[class*="-AppHeader"] a[aria-current="page"],header[class*="-AppHeader"] button:hover{color:var(--gold)!important}
+header[class*="-AppHeader"] [class*="-AppHeaderSiteLink"]{color:var(--gold)!important}
+header[class*="-AppHeader"] [class*="-AppHeaderQuickNewButton"]{background:transparent!important;border:1px solid rgba(200,163,92,.6)!important;border-radius:0!important;color:var(--gold)!important}
+
+/* Lists and cards */
+[class*="-SidebarContainer"],[class*="-CollectionTopContainer"],[class*="-ListCard"],[class*="-GridCard"]{border-radius:0!important;box-shadow:0 1px 0 rgba(20,18,19,.08)!important}
+[class*="-SidebarHeading"],[class*="-CollectionTopHeading"]{font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:500!important;letter-spacing:.01em}
+[class*="-SidebarHeading"]{font-size:26px!important}
+[class*="-CollectionTopHeading"]{font-size:34px!important}
+[class*="-SidebarNavLink"]:hover,[class*="-SidebarNavLink"][aria-current="page"]{color:#9a7a3a!important;border-left-color:var(--gold)!important}
+[class*="-ListCardTitle"],[class*="-CardHeading"]{font-weight:500!important}
+
+/* Editor */
+[class*="-PublishButton"],[class*="-PublishedToolbarButton"]{background:var(--gold)!important;color:var(--bk)!important;border-radius:0!important}
+[class*="-SaveButton"]{border-radius:0!important}
