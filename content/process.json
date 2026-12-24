@@ -1,0 +1,22 @@
+{
+  "heading": "How a project runs",
+  "intro": "A clear fee before work begins, and a site visit at every stage.",
+  "steps": [
+    {
+      "title": "Consultation",
+      "text": "We visit the site, listen, measure and agree the brief and budget."
+    },
+    {
+      "title": "Plans",
+      "text": "Measured 2D plans and layout options, so the space works before it looks."
+    },
+    {
+      "title": "Design",
+      "text": "3D views, materials you can touch and a costed list, revised until approved."
+    },
+    {
+      "title": "Build and handover",
+      "text": "Our own site team builds, finishes and hands over a ready space."
+    }
+  ]
+}

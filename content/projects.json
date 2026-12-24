@@ -1,0 +1,36 @@
+{
+  "heading": "Projects",
+  "note": "Sample projects and photos for this design. Your own projects and photos replace them.",
+  "items": [
+    {
+      "title": "Courtyard residence",
+      "tag": "Interior · Lahore",
+      "image": "/img/kitchen.jpg",
+      "alt": "Courtyard residence"
+    },
+    {
+      "title": "Arched bedroom suite",
+      "tag": "Interior · DHA",
+      "image": "/img/bedroom.jpg",
+      "alt": "Arched bedroom suite"
+    },
+    {
+      "title": "Corner café",
+      "tag": "Fit-out and identity",
+      "image": "/img/cafe.jpg",
+      "alt": "Corner café"
+    },
+    {
+      "title": "Family dining hall",
+      "tag": "Interior and 2D plans",
+      "image": "/img/dining.jpg",
+      "alt": "Family dining hall"
+    },
+    {
+      "title": "Stair hall residence",
+      "tag": "Architecture",
+      "image": "/img/lobby.jpg",
+      "alt": "Stair hall residence"
+    }
+  ]
+}

@@ -22,11 +22,12 @@
 4. [Running it on your computer](#running-it-on-your-computer)
 5. [Deploying to Netlify](#deploying-to-netlify)
 6. [Client requests: form, email and WhatsApp](#client-requests-form-email-and-whatsapp)
-7. [Updating the content](#updating-the-content)
-8. [Replacing photos](#replacing-photos)
-9. [Quality checklist](#quality-checklist)
-10. [Browser support](#browser-support)
-11. [Ownership](#ownership)
+7. [Admin panel](#admin-panel)
+8. [Updating the content](#updating-the-content)
+9. [Replacing photos](#replacing-photos)
+10. [Quality checklist](#quality-checklist)
+11. [Browser support](#browser-support)
+12. [Ownership](#ownership)
 
 ---
 
@@ -52,6 +53,7 @@ The page opens on the EMDRA logo. When a visitor scrolls, the screen stays fixed
 | 2D plan and before/after | A floor plan that draws itself on scroll, and a draggable before/after photo. |
 | Consultation form | A Netlify Form with spam protection that emails each request to the studio. |
 | WhatsApp | A fixed WhatsApp button, plus a "Send on WhatsApp" button that turns the form into a ready-made message. |
+| Admin panel | Change text, numbers, contact details and photos at `/admin`, with no code. Each save publishes on its own. |
 | Mobile | Built for phones first: full-screen menu, touch-friendly controls, and layouts that stack cleanly. |
 
 ## Project structure
@@ -59,9 +61,20 @@ The page opens on the EMDRA logo. When a visitor scrolls, the screen stays fixed
 ```
 .
 ├── index.html      The whole site: markup, styles and scripts
+├── content/        Text, numbers and photo choices, edited from the admin panel
+│   ├── contact.json     Address, WhatsApp, phone, email, hours, social links, form project types
+│   ├── rooms.json       Rooms in the scroll walk-through
+│   ├── studio.json      Heading, mission and the four numbers
+│   ├── services.json    Services list
+│   ├── projects.json    Projects
+│   ├── process.json     Process steps
+│   └── showcase.json    Floor plan text, before and after photos, client review
+├── admin/          Admin panel (Sveltia CMS)
+│   ├── index.html       Opens the panel at /admin
+│   └── config.yml       What the panel can edit, and where it saves
 ├── 404.html        Page shown for an address that doesn't exist
 ├── netlify.toml    Netlify settings: publish folder, security headers, image caching
-├── robots.txt      Tells search engines they may index the site
+├── robots.txt      Tells search engines what they may index (not /admin)
 ├── sitemap.xml     Lists the site's pages for search engines
 ├── README.md       This file
 └── img/            Photos and logo files
@@ -119,41 +132,82 @@ The form in the contact section is a [Netlify Form](https://docs.netlify.com/man
 - When a visitor gives an email address, replying to the notification email replies to them.
 - Visitors can send the same details on WhatsApp instead. The number is set in `index.html` as `923216519133` (+92 321 6519133).
 
+## Admin panel
+
+The site has an admin panel at **https://emdra-studio.netlify.app/admin/**. It changes text, numbers, contact details and photos without touching code.
+
+It runs on [Sveltia CMS](https://sveltiacms.app), a free, open-source panel for static sites. There is no database and no server: every save is a commit to this GitHub repository, and Netlify publishes the site again on its own, usually within a minute or two.
+
+### Who can sign in
+
+Only GitHub accounts with write access to `Fahadmughal596/EMDRA_Studio`. To give a team member access, add them under the repository's **Settings → Collaborators**.
+
+### One-time setup: "Sign in with GitHub" (recommended)
+
+Do this once. After it, signing in is one button.
+
+1. Signed in to GitHub as the repository owner, open **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Fill in:
+   - Application name: `EMDRA Admin`
+   - Homepage URL: `https://emdra-studio.netlify.app`
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+3. Press **Register application**. Copy the **Client ID**, then press **Generate a new client secret** and copy the secret. GitHub shows the secret only once.
+4. In Netlify, open the **emdra-studio** project → **Project configuration** → **Access & security** (called **Security** on some accounts) → **OAuth**. This is not the Identity section.
+5. Under **Authentication providers**, press **Install provider**, choose **GitHub**, paste the Client ID and the secret, and save.
+6. Open `/admin/` and press **Sign in with GitHub**.
+
+Keep the client secret private. It goes only into Netlify, never into this repository.
+
+### Without the setup: sign in with a token
+
+On the admin sign-in screen, press **Sign in with token**. The dialog links to GitHub's token page with the right permissions chosen. Create a fine-grained token for this repository with **Contents: Read and write**, and paste it into the dialog. Treat the token like a password.
+
+### Making a change
+
+1. Open `/admin/`, then **Website**.
+2. Open a part, for example **Contact details** or **Projects**.
+3. Change the text, or press a photo field to upload a new photo.
+4. Press **Save**. The live site shows the change once Netlify finishes publishing.
+
+### If you also edit the code on a computer
+
+The admin panel commits straight to GitHub. Before you edit files on your computer, run `git pull`, so you start from the admin's latest changes.
+
 ## Updating the content
 
-All text lives in `index.html`. Search the file for the words below to find each place.
+Change everything below in the admin panel. The same values are in the `content/*.json` files, if you prefer to edit them directly.
 
-| What | Search for | Status |
+| What | Admin panel section | Status |
 | --- | --- | --- |
-| Years of practice | `Years of practice` | To add |
-| Projects completed | `Projects completed` | To add |
-| Square feet designed | `Square feet designed` | To add |
-| Cities | `Cities` | To add |
-| Studio address | `Address to add` | To add |
-| Opening hours | `Hours to add` | To add |
-| Social media links | `Social links to add` | To add |
-| Project names and photos | `class="pj"` | Samples in place |
-| Client reviews | `A client's words` | Placeholder |
-| WhatsApp and phone | `923216519133` | Done |
-| Studio email | `emdradesignstudio@gmail.com` | Done |
-| Mission | `Our mission is` | Done |
+| Years, projects, square feet, cities | Studio and mission → Numbers | To add |
+| Studio address | Contact details | To add |
+| Opening hours | Contact details | To add |
+| Social media links | Contact details | To add |
+| Project names and photos | Projects | Samples in place |
+| Client review | Plan, before and after, review | Placeholder |
+| Rooms in the walk-through | Home walk-through (rooms) | Samples in place |
+| WhatsApp and phone | Contact details | Done |
+| Studio email | Contact details | Done |
+| Mission | Studio and mission | Done |
 
 Please keep every figure and review true. Only add reviews that clients have agreed to share.
+
+`index.html` still holds the same text, so the page reads correctly even if a content file can't load. The page title and the description that search engines show are in the `<head>` of `index.html`.
 
 ## Replacing photos
 
 The room and project photos are sample images made for the design. Real project photos will make the site stronger.
 
-1. Save the new photo as a JPEG, about 1600 pixels wide.
-2. Put it in `img/`, for example `img/real-kitchen.jpg`.
-3. In `index.html`, change the matching `img/….jpg` path to the new file, or give the new photo the same file name as the one it replaces.
+1. In the admin panel, open the section, press the photo field and upload the new photo. It is saved in `img/`.
+2. Use JPEG, about 2000 pixels wide for the walk-through and about 1600 pixels for everything else. Keep each file under about 500 KB so the site stays fast.
+3. Give each upload a new file name, for example `kitchen-2027.jpg`. Photos are cached for a day, so a new name shows at once.
 
-Photos in the walk-through look best in landscape (16:9 or 3:2). Each room zooms towards a doorway. Its focus point is set in the `S` list in the script (`ox` and `oy`, in percent).
+Walk-through photos look best in landscape (16:9 or 3:2). Each room zooms towards a doorway before the next room. Set that point with **Doorway from the left** and **Doorway from the top**, in percent.
 
 ## Quality checklist
 
 - **Accessibility:** real buttons and links, keyboard focus styles, alt text on every photo, and labels on every form field. Motion stops when the visitor's device asks for reduced motion.
-- **Performance:** one HTML file, no framework, fonts from Google Fonts, and images cached for a year.
+- **Performance:** one HTML file, no framework, fonts from Google Fonts, and images cached for a day.
 - **Security:** security headers are set in `netlify.toml`. The form uses a hidden honeypot field to stop bots.
 - **Search:** page title, description, canonical address, `robots.txt` and `sitemap.xml` are in place.
 

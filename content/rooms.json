@@ -1,0 +1,54 @@
+{
+  "intro_hint": "Scroll to walk in",
+  "outro_text": "Designed, drawn and built by one studio.",
+  "rooms": [
+    {
+      "name": "Kitchen",
+      "short": "Kitchen",
+      "image": "/img/kitchen.jpg",
+      "alt": "Kitchen with bottle-green cabinets, terrazzo counters and an oak table in morning light",
+      "door_x": 66,
+      "door_y": 44
+    },
+    {
+      "name": "Dining room",
+      "short": "Dining",
+      "image": "/img/dining.jpg",
+      "alt": "Dining room with a walnut table, cane chairs and a paper pendant, an arch leading out",
+      "door_x": 81,
+      "door_y": 45
+    },
+    {
+      "name": "Lobby",
+      "short": "Lobby",
+      "image": "/img/lobby.jpg",
+      "alt": "Lobby with a curved staircase, a stone table with dried branches and an arch to the bedroom",
+      "door_x": 49,
+      "door_y": 52
+    },
+    {
+      "name": "Bedroom",
+      "short": "Bedroom",
+      "image": "/img/bedroom-wide.jpg",
+      "alt": "Bedroom with plaster walls, an arched niche, linen bedding and sheer curtains in golden light",
+      "door_x": 38,
+      "door_y": 46
+    },
+    {
+      "name": "Living room",
+      "short": "Living",
+      "image": "/img/living.jpg",
+      "alt": "Living room with limewash walls, a boucle sofa, a green velvet armchair and an olive tree",
+      "door_x": 20,
+      "door_y": 40
+    },
+    {
+      "name": "Café",
+      "short": "Café",
+      "image": "/img/cafe.jpg",
+      "alt": "Café with teal walls, a terracotta counter, marble tables and globe lights",
+      "door_x": 42,
+      "door_y": 42
+    }
+  ]
+}

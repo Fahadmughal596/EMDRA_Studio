@@ -1,0 +1,36 @@
+{
+  "heading": "What we do",
+  "intro": "One team from the first sketch to the final coat of paint.",
+  "items": [
+    {
+      "title": "Architecture",
+      "text": "New homes and buildings, planned from the plot up, with drawings ready for approval.",
+      "image": "/img/lobby.jpg",
+      "alt": "Double-height lobby with a curved staircase"
+    },
+    {
+      "title": "Interior design",
+      "text": "Layouts, finishes, lighting and furniture for homes, offices, shops and cafés.",
+      "image": "/img/living.jpg",
+      "alt": "Living room with limewash walls and an olive tree"
+    },
+    {
+      "title": "Construction",
+      "text": "We build what we design, managing the site from foundations to final finish.",
+      "image": "/img/before.jpg",
+      "alt": "A room under construction with bare cement walls"
+    },
+    {
+      "title": "2D design",
+      "text": "Measured floor plans, elevations and working drawings your contractor can build from.",
+      "image": "/img/dining.jpg",
+      "alt": "Dining room with an arched doorway"
+    },
+    {
+      "title": "Graphic design",
+      "text": "Logos, signage and print that carry your space's character into your brand.",
+      "image": "/img/materials.jpg",
+      "alt": "Material board of fabrics, stone, wood and brass"
+    }
+  ]
+}

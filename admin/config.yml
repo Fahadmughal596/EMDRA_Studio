@@ -1,0 +1,153 @@
+# EMDRA Design Studio admin panel (Sveltia CMS).
+# Every save is a commit to GitHub; Netlify then publishes the site again in about a minute.
+backend:
+  name: github
+  repo: Fahadmughal596/EMDRA_Studio
+  branch: main
+  commit_messages:
+    create: "Admin: add {{slug}}"
+    update: "Admin: update {{slug}}"
+    delete: "Admin: delete {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+site_url: https://emdra-studio.netlify.app
+display_url: https://emdra-studio.netlify.app
+logo_url: /img/emdra-mark.png
+
+# Photos you upload go into the img folder of the website.
+media_folder: img
+public_folder: /img
+
+editor:
+  preview: false
+
+collections:
+  - name: website
+    label: Website
+    description: Every part of the EMDRA website. Open a part, change it and press Save.
+    files:
+
+      - name: contact
+        label: Contact details
+        file: content/contact.json
+        fields:
+          - { name: heading, label: Contact heading, widget: string }
+          - { name: address, label: Studio address, widget: text, required: false, hint: "Leave empty to show 'Address to add'." }
+          - { name: whatsapp, label: WhatsApp number, widget: string, hint: "With country code, for example +92 321 6519133. Every WhatsApp button uses it." }
+          - { name: phone, label: Phone number, widget: string, required: false, hint: "For example +92 321 6519133." }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: hours, label: Opening hours, widget: string, required: false, hint: "For example Mon to Sat, 10 AM to 7 PM. Leave empty to show 'Hours to add'." }
+          - name: socials
+            label: Social links
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name, widget: string, hint: "For example Instagram" }
+              - { name: url, label: Link, widget: string, hint: "Full link starting with https://" }
+          - name: project_types
+            label: Project types in the form
+            widget: list
+            field: { name: type, label: Project type, widget: string }
+
+      - name: rooms
+        label: Home walk-through (rooms)
+        file: content/rooms.json
+        fields:
+          - { name: intro_hint, label: Text under the logo, widget: string }
+          - { name: outro_text, label: Closing line, widget: string }
+          - name: rooms
+            label: Rooms
+            widget: list
+            min: 2
+            max: 10
+            summary: "{{fields.name}}"
+            hint: "Rooms play in this order while visitors scroll. Drag to reorder."
+            fields:
+              - { name: name, label: Room name, widget: string }
+              - { name: short, label: Short name for the progress bar, widget: string, required: false }
+              - { name: image, label: Photo, widget: image, hint: "Wide photo, at least 2000 pixels across, JPG." }
+              - { name: alt, label: Photo description, widget: string, hint: "One sentence on what the photo shows, for search engines and blind visitors." }
+              - { name: door_x, label: Doorway from the left (%), widget: number, value_type: int, min: 0, max: 100, default: 50, hint: "Where the camera moves to before the next room. 0 is the left edge, 100 the right edge." }
+              - { name: door_y, label: Doorway from the top (%), widget: number, value_type: int, min: 0, max: 100, default: 45, hint: "0 is the top edge, 100 the bottom edge." }
+
+      - name: studio
+        label: Studio and mission
+        file: content/studio.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: mission, label: Mission, widget: text }
+          - { name: highlight, label: Words to show in gold, widget: string, required: false, hint: "Copy these words exactly from the mission." }
+          - name: facts
+            label: Numbers
+            widget: list
+            max: 4
+            summary: "{{fields.label}}"
+            fields:
+              - { name: value, label: Number, widget: string, required: false, hint: "For example 15+ or 250. Leave empty to show a dash." }
+              - { name: label, label: Label, widget: string }
+              - { name: note, label: Small note, widget: string, required: false, hint: "Clear this once the number is filled in." }
+
+      - name: services
+        label: Services
+        file: content/services.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Short line, widget: string }
+          - name: items
+            label: Services
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Service, widget: string }
+              - { name: text, label: Description, widget: text }
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Photo description, widget: string }
+
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: note, label: Note under the projects, widget: string, required: false, hint: "Clear this once your real projects are in." }
+          - name: items
+            label: Projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Project name, widget: string }
+              - { name: tag, label: Type and place, widget: string, hint: "For example Interior · Lahore" }
+              - { name: image, label: Photo, widget: image, hint: "Upright or square photo works best." }
+              - { name: alt, label: Photo description, widget: string, required: false }
+
+      - name: process
+        label: Process
+        file: content/process.json
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: intro, label: Short line, widget: string }
+          - name: steps
+            label: Steps
+            widget: list
+            max: 6
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Description, widget: text }
+
+      - name: showcase
+        label: Plan, before and after, review
+        file: content/showcase.json
+        fields:
+          - { name: plan_heading, label: Floor plan heading, widget: string }
+          - { name: plan_text, label: Floor plan line, widget: string }
+          - { name: compare_heading, label: Before and after heading, widget: string }
+          - { name: compare_text, label: Before and after line, widget: string }
+          - { name: before_image, label: Before photo, widget: image }
+          - { name: before_alt, label: Before photo description, widget: string }
+          - { name: after_image, label: After photo, widget: image, hint: "Same room from the same spot as the before photo." }
+          - { name: after_alt, label: After photo description, widget: string }
+          - { name: review_quote, label: Client review, widget: text, hint: "Only a real review that the client agreed to share." }
+          - { name: review_name, label: Client name, widget: string, required: false }
+          - { name: review_note, label: Note when there is no name, widget: string, required: false }

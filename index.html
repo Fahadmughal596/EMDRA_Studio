@@ -158,7 +158,7 @@ body.menu #menub i:first-child{transform:translateY(3px) rotate(45deg)}body.menu
 .info{display:grid;gap:22px;margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
 .info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15.5px}
 .info dt{color:var(--mut)}.info dd{margin:0}
-.info .ph2{color:#7b7367}
+.info .ph2{color:#7b7367}.info dd{white-space:pre-line}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;align-content:start}
 .f{display:grid;gap:6px;font-size:13.5px;color:var(--mut)}
 .f.full{grid-column:1/-1}
@@ -194,14 +194,14 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
 <div class="walk" id="walk" style="--n:7">
  <div class="stage" id="stage" role="region" aria-label="Scroll to walk through one home, room by room">
   <div class="frame" id="frame">
-   <div class="sc"><img src="img/kitchen.jpg" alt="Kitchen with bottle-green cabinets, terrazzo counters and an oak table in morning light"></div>
-   <div class="sc"><img src="img/dining.jpg" alt="Dining room with a walnut table, cane chairs and a paper pendant, an arch leading out"></div>
-   <div class="sc"><img src="img/lobby.jpg" alt="Lobby with a curved staircase, a stone table with dried branches and an arch to the bedroom"></div>
-   <div class="sc"><img src="img/bedroom-wide.jpg" alt="Bedroom with plaster walls, an arched niche, linen bedding and sheer curtains in golden light"></div>
-   <div class="sc"><img src="img/living.jpg" alt="Living room with limewash walls, a boucle sofa, a green velvet armchair and an olive tree"></div>
-   <div class="sc"><img src="img/cafe.jpg" alt="Café with teal walls, a terracotta counter, marble tables and globe lights"></div>
+   <div class="sc" data-name="Kitchen" data-ox="66" data-oy="44"><img src="img/kitchen.jpg" alt="Kitchen with bottle-green cabinets, terrazzo counters and an oak table in morning light"></div>
+   <div class="sc" data-name="Dining room" data-ox="81" data-oy="45"><img src="img/dining.jpg" alt="Dining room with a walnut table, cane chairs and a paper pendant, an arch leading out"></div>
+   <div class="sc" data-name="Lobby" data-ox="49" data-oy="52"><img src="img/lobby.jpg" alt="Lobby with a curved staircase, a stone table with dried branches and an arch to the bedroom"></div>
+   <div class="sc" data-name="Bedroom" data-ox="38" data-oy="46"><img src="img/bedroom-wide.jpg" alt="Bedroom with plaster walls, an arched niche, linen bedding and sheer curtains in golden light"></div>
+   <div class="sc" data-name="Living room" data-ox="20" data-oy="40"><img src="img/living.jpg" alt="Living room with limewash walls, a boucle sofa, a green velvet armchair and an olive tree"></div>
+   <div class="sc" data-name="Café" data-ox="42" data-oy="42"><img src="img/cafe.jpg" alt="Café with teal walls, a terracotta counter, marble tables and globe lights"></div>
   </div>
-  <div class="intro" id="intro"><img src="img/emdra-logo.png" alt="EMDRA Design Studio, architecture, interior, construction"><div class="hint"><span>Scroll to walk in</span><i></i></div></div>
+  <div class="intro" id="intro"><img src="img/emdra-logo.png" alt="EMDRA Design Studio, architecture, interior, construction"><div class="hint"><span id="hint">Scroll to walk in</span><i></i></div></div>
   <div class="room" id="room" aria-live="polite"><span>Kitchen</span></div>
   <div class="bar" id="bar"><div class="segs" id="segs">
     <button class="seg on" aria-label="Go to kitchen"><i><b></b></i><span>Kitchen</span></button>
@@ -211,17 +211,17 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
     <button class="seg" aria-label="Go to living"><i><b></b></i><span>Living</span></button>
     <button class="seg" aria-label="Go to café"><i><b></b></i><span>Café</span></button>
   </div></div>
-  <div class="outro" id="outro"><img src="img/emdra-mark.png" alt=""><p>Designed, drawn and built<br>by one studio.</p><a class="cta fill" href="#contact">Book a consultation</a></div>
+  <div class="outro" id="outro"><img src="img/emdra-mark.png" alt=""><p id="otext">Designed, drawn and built<br>by one studio.</p><a class="cta fill" href="#contact">Book a consultation</a></div>
   <div id="load"><div><img src="img/emdra-logo.png" alt="EMDRA Design Studio"><i><b id="lb"></b></i></div></div>
  </div>
 </div>
 
 <section class="sec light studio" id="studio"><div class="wrap">
  <div class="top">
-  <div><img class="mono" src="img/emdra-mark.png" alt=""><span class="kick">The studio</span><h2>Architecture, interiors and construction, under one roof.</h2></div>
+  <div><img class="mono" src="img/emdra-mark.png" alt=""><span class="kick">The studio</span><h2 id="sh">Architecture, interiors and construction, under one roof.</h2></div>
   <div><p id="mtext"><span>Our</span> <span>mission</span> <span>is</span> <span>to</span> <span>create</span> <span>innovative,</span> <span>functional,</span> <span>and</span> <span>aesthetically</span> <span>pleasing</span> <span>architectural</span> <span>and</span> <span>interior</span> <span>design</span> <span>solutions</span> <span>that</span> <span class="g">transform</span> <span class="g">spaces</span> <span class="g">and</span> <span class="g">improve</span> <span class="g">people&#39;s</span> <span class="g">lifestyles</span> <span>through</span> <span>creativity,</span> <span>quality,</span> <span>and</span> <span>client-focused</span> <span>services.</span></p></div>
  </div>
- <div class="facts">
+ <div class="facts" id="facts">
   <div class="fact"><b>—</b><span>Years of practice</span><em>To add</em></div>
   <div class="fact"><b>—</b><span>Projects completed</span><em>To add</em></div>
   <div class="fact"><b>—</b><span>Square feet designed</span><em>To add</em></div>
@@ -230,9 +230,9 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
 </div></section>
 
 <section class="sec" id="services"><div class="wrap">
- <div class="svh"><div><span class="kick">Services</span><h2>What we do</h2></div><p>One team from the first sketch to the final coat of paint.</p></div>
+ <div class="svh"><div><span class="kick">Services</span><h2 id="svt">What we do</h2></div><p id="svi">One team from the first sketch to the final coat of paint.</p></div>
  <div class="sgrid">
-  <ul class="slist">
+  <ul class="slist" id="slist">
    <li class="srow" data-img="img/lobby.jpg" data-alt="Double-height lobby with a curved staircase"><a href="#contact"><h3>Architecture</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>New homes and buildings, planned from the plot up, with drawings ready for approval.</p></a></li>
    <li class="srow" data-img="img/living.jpg" data-alt="Living room with limewash walls and an olive tree"><a href="#contact"><h3>Interior design</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>Layouts, finishes, lighting and furniture for homes, offices, shops and cafés.</p></a></li>
    <li class="srow" data-img="img/before.jpg" data-alt="A room under construction with bare cement walls"><a href="#contact"><h3>Construction</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>We build what we design, managing the site from foundations to final finish.</p></a></li>
@@ -244,7 +244,7 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
 </div></section>
 
 <section class="sec light" id="projects">
- <div class="wrap ph"><div><span class="kick">Selected work</span><h2>Projects</h2></div><div class="pnav"><button id="pprev" aria-label="Previous project">&#8592;</button><button id="pnext" aria-label="Next project">&#8594;</button></div></div>
+ <div class="wrap ph"><div><span class="kick">Selected work</span><h2 id="pjt">Projects</h2></div><div class="pnav"><button id="pprev" aria-label="Previous project">&#8592;</button><button id="pnext" aria-label="Next project">&#8594;</button></div></div>
  <div class="ptrack" id="ptrack" tabindex="0" aria-label="Projects">
   <a class="pj" href="#contact"><div class="im"><img src="img/kitchen.jpg" alt="Courtyard residence" loading="lazy"></div><div class="row"><h3>Courtyard residence</h3><span>Interior · Lahore</span></div></a>
   <a class="pj" href="#contact"><div class="im"><img src="img/bedroom.jpg" alt="Arched bedroom suite" loading="lazy"></div><div class="row"><h3>Arched bedroom suite</h3><span>Interior · DHA</span></div></a>
@@ -252,12 +252,12 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
   <a class="pj" href="#contact"><div class="im"><img src="img/dining.jpg" alt="Family dining hall" loading="lazy"></div><div class="row"><h3>Family dining hall</h3><span>Interior and 2D plans</span></div></a>
   <a class="pj" href="#contact"><div class="im"><img src="img/lobby.jpg" alt="Stair hall residence" loading="lazy"></div><div class="row"><h3>Stair hall residence</h3><span>Architecture</span></div></a>
  </div>
- <p class="wrap mut pnote">Sample projects and photos for this design. Your own projects and photos replace them.</p>
+ <p class="wrap mut pnote" id="pnote">Sample projects and photos for this design. Your own projects and photos replace them.</p>
 </section>
 
 <section class="sec" id="process"><div class="wrap">
- <div class="svh"><div><span class="kick">Process</span><h2>How a project runs</h2></div><p>A clear fee before work begins, and a site visit at every stage.</p></div>
- <ol class="steps">
+ <div class="svh"><div><span class="kick">Process</span><h2 id="prt">How a project runs</h2></div><p id="pri">A clear fee before work begins, and a site visit at every stage.</p></div>
+ <ol class="steps" id="steps">
   <li><b>01</b><h3>Consultation</h3><p>We visit the site, listen, measure and agree the brief and budget.</p></li>
   <li><b>02</b><h3>Plans</h3><p>Measured 2D plans and layout options, so the space works before it looks.</p></li>
   <li><b>03</b><h3>Design</h3><p>3D views, materials you can touch and a costed list, revised until approved.</p></li>
@@ -271,25 +271,25 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
    <g id="L1" class="pa"><path d="M120 300A70 70 0 0 1 190 230M330 160A60 60 0 0 1 390 220M420 260A70 70 0 0 0 490 190M330 300A60 60 0 0 1 390 360"/><path d="M150 40H280M400 40H540M600 320V430M40 90V230" stroke-width="5" style="stroke:#16130f"/><path d="M150 40H280M400 40H540M600 320V430M40 90V230"/></g>
    <g id="L2" class="pf"><rect x="70" y="200" width="190" height="62" rx="8"/><rect x="70" y="188" width="190" height="16" rx="5"/><rect x="120" y="110" width="96" height="52" rx="26"/><rect x="250" y="70" width="56" height="90" rx="4"/><circle cx="240" cy="88" r="9"/><circle cx="240" cy="140" r="9"/><path d="M350 60H580V96H350ZM350 96H386V230"/><circle cx="560" cy="78" r="11"/><rect x="420" y="130" width="100" height="60" rx="5"/><rect x="390" y="320" width="150" height="140" rx="6"/><rect x="400" y="330" width="60" height="28" rx="6"/><rect x="470" y="330" width="60" height="28" rx="6"/><rect x="60" y="400" width="66" height="66" rx="6"/><ellipse cx="160" cy="330" rx="18" ry="14"/><rect x="220" y="430" width="96" height="36" rx="3"/><circle cx="268" cy="410" r="13"/></g>
    <g id="L3"><path class="dim" d="M40 505H600M40 499V511M600 499V511"/><text class="pt" x="180" y="150" text-anchor="middle">Living</text><text class="pt" x="465" y="122" text-anchor="middle">Kitchen</text><text class="pt" x="465" y="300" text-anchor="middle">Bedroom</text><text class="pt" x="120" y="380" text-anchor="middle">Bath</text><text class="pt" x="265" y="380" text-anchor="middle">Study</text></g>
-  </svg></div><h3>On paper first</h3><p class="mut">Every project begins as a measured plan.</p></div>
+  </svg></div><h3 id="plh">On paper first</h3><p class="mut" id="plp">Every project begins as a measured plan.</p></div>
  <div><div class="cmp" id="cmp">
-  <img src="img/before.jpg" alt="The living room before: bare cement walls and a concrete floor" loading="lazy">
-  <img class="aft" src="img/living.jpg" alt="The living room after: limewash walls, a boucle sofa and an olive tree" loading="lazy">
+  <img id="bimg" src="img/before.jpg" alt="The living room before: bare cement walls and a concrete floor" loading="lazy">
+  <img class="aft" id="aimg" src="img/living.jpg" alt="The living room after: limewash walls, a boucle sofa and an olive tree" loading="lazy">
   <div class="ln"></div><div class="kn">&#8596;</div>
   <span class="tg" style="left:16px">Before</span><span class="tg" style="right:16px">After</span>
   <input type="range" id="bax" min="0" max="100" value="50" aria-label="Compare before and after">
- </div><h3>Before and after</h3><p class="mut">Drag across the photo.</p></div>
+ </div><h3 id="cmh">Before and after</h3><p class="mut" id="cmt">Drag across the photo.</p></div>
 </div></section>
 
 <section class="sec light words"><div class="wrap">
- <blockquote>A client's words about working with EMDRA will go here.</blockquote>
- <p>Space for real, permitted client reviews</p>
+ <blockquote id="rq">A client's words about working with EMDRA will go here.</blockquote>
+ <p id="rn">Space for real, permitted client reviews</p>
 </div></section>
 
 <section class="sec" id="contact"><div class="wrap ct">
  <div>
-  <span class="kick">Contact</span><h2>Start with a consultation.</h2>
-  <dl class="info">
+  <span class="kick">Contact</span><h2 id="cth">Start with a consultation.</h2>
+  <dl class="info" id="info">
    <div><dt>Studio</dt><dd class="ph2">Address to add</dd></div>
    <div><dt>WhatsApp</dt><dd><a class="wa-l" href="https://wa.me/923216519133" rel="noopener">+92 321 6519133</a></dd></div>
    <div><dt>Phone</dt><dd><a class="wa-l" href="tel:+923216519133">+92 321 6519133</a></dd></div>
@@ -312,28 +312,108 @@ footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--gol
  </form>
 </div></section>
 </main>
-<a class="waf" href="https://wa.me/923216519133" rel="noopener" aria-label="Message EMDRA on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+<a class="waf" id="waf" href="https://wa.me/923216519133" rel="noopener" aria-label="Message EMDRA on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <footer><div class="wrap">
  <div><img src="img/emdra-logo.png" alt="EMDRA Design Studio"></div>
  <div><h4>Studio</h4><ul><li><a href="#studio">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li></ul></div>
- <div><h4>Contact</h4><ul><li><a href="#contact">Book a consultation</a></li><li><a href="https://wa.me/923216519133" rel="noopener">WhatsApp +92 321 6519133</a></li><li><a href="mailto:emdradesignstudio@gmail.com">emdradesignstudio@gmail.com</a></li><li class="mut">Social links to add</li></ul></div>
+ <div><h4>Contact</h4><ul id="fcon"><li><a href="#contact">Book a consultation</a></li><li><a href="https://wa.me/923216519133" rel="noopener">WhatsApp +92 321 6519133</a></li><li><a href="mailto:emdradesignstudio@gmail.com">emdradesignstudio@gmail.com</a></li><li class="mut">Social links to add</li></ul></div>
  <div class="legal"><span>© <span id="yr">2026</span> EMDRA Design Studio</span><span>Architecture · Interior · Construction</span></div>
 </div></footer>
 
 <script>
-{
+// Content from the admin panel (content/*.json). If a file is missing or can't load, the text and photos already in this page stay.
+window.EMDRA_READY=(()=>{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=u=>{u=String(u||"").trim();return /^(\/(?!\/)|img\/|https:\/\/)/i.test(u)?u:""};
+const url=u=>{u=String(u||"").trim();return /^(https?:\/\/|mailto:|tel:|#|\/(?!\/))/i.test(u)?u:""};
+const num=(v,d)=>v===""||v==null||!isFinite(+v)?d:Math.min(100,Math.max(0,+v));
+const txt=(id,v)=>{const e=$(id);if(e&&v!=null&&String(v).trim()!=="")e.textContent=v};
+const list=v=>Array.isArray(v)?v.filter(x=>x&&typeof x==="object"):[];
+const AR='<span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span>';
+const get=n=>fetch("/content/"+n+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+const apply={
+ rooms(r){
+  const R=list(r.rooms).filter(x=>img(x.image));
+  if(R.length){
+   $("frame").innerHTML=R.map(x=>`<div class="sc" data-name="${esc(x.name)}" data-ox="${num(x.door_x,50)}" data-oy="${num(x.door_y,45)}"><img src="${esc(img(x.image))}" alt="${esc(x.alt)}"></div>`).join("");
+   const sg=$("segs");sg.style.gridTemplateColumns=`repeat(${R.length},minmax(0,1fr))`;
+   sg.innerHTML=R.map((x,i)=>{const l=x.short||x.name;return `<button class="seg${i?"":" on"}" aria-label="Go to ${esc(l)}"><i><b></b></i><span>${esc(l)}</span></button>`}).join("");
+   $("room").innerHTML=`<span>${esc(R[0].name)}</span>`;
+   $("walk").style.setProperty("--n",R.length+1);
+  }
+  txt("hint",r.intro_hint);txt("otext",r.outro_text);
+ },
+ studio(t){
+  txt("sh",t.heading);
+  const m=String(t.mission||"").trim();
+  if(m){
+   const hl=String(t.highlight||"").trim(),at=hl?m.toLowerCase().indexOf(hl.toLowerCase()):-1;let pos=0;
+   $("mtext").innerHTML=m.split(/\s+/).map(w=>{const i=m.indexOf(w,pos);pos=i+w.length;return `<span${at>=0&&i>=at&&i<at+hl.length?' class="g"':""}>${esc(w)}</span>`}).join(" ");
+  }
+  const F=list(t.facts).slice(0,4);
+  if(F.length)$("facts").innerHTML=F.map(f=>`<div class="fact"><b>${esc(f.value||"—")}</b><span>${esc(f.label)}</span>${f.note?`<em>${esc(f.note)}</em>`:""}</div>`).join("");
+ },
+ services(t){
+  txt("svt",t.heading);txt("svi",t.intro);
+  const I=list(t.items);
+  if(I.length)$("slist").innerHTML=I.map(x=>`<li class="srow" data-img="${esc(img(x.image))}" data-alt="${esc(x.alt)}"><a href="#contact"><h3>${esc(x.title)}</h3>${AR}<p>${esc(x.text)}</p></a></li>`).join("");
+ },
+ projects(t){
+  txt("pjt",t.heading);
+  const e=$("pnote");if(e&&t.note!=null){e.textContent=t.note;e.hidden=!String(t.note).trim()}
+  const I=list(t.items).filter(x=>img(x.image));
+  if(I.length)$("ptrack").innerHTML=I.map(x=>`<a class="pj" href="#contact"><div class="im"><img src="${esc(img(x.image))}" alt="${esc(x.alt||x.title)}" loading="lazy"></div><div class="row"><h3>${esc(x.title)}</h3><span>${esc(x.tag)}</span></div></a>`).join("");
+ },
+ process(t){
+  txt("prt",t.heading);txt("pri",t.intro);
+  const I=list(t.steps).slice(0,6);
+  if(I.length){const e=$("steps");e.style.gridTemplateColumns=`repeat(${Math.min(I.length,4)},minmax(0,1fr))`;e.innerHTML=I.map((x,i)=>`<li><b>${String(i+1).padStart(2,"0")}</b><h3>${esc(x.title)}</h3><p>${esc(x.text)}</p></li>`).join("")}
+ },
+ showcase(t){
+  txt("plh",t.plan_heading);txt("plp",t.plan_text);txt("cmh",t.compare_heading);txt("cmt",t.compare_text);
+  const b=img(t.before_image),a=img(t.after_image);
+  if(b){$("bimg").src=b;$("bimg").alt=t.before_alt||""}
+  if(a){$("aimg").src=a;$("aimg").alt=t.after_alt||""}
+  txt("rq",t.review_quote);
+  const rn=$("rn");if(rn&&(t.review_name||t.review_note))rn.textContent=t.review_name||t.review_note;
+ },
+ contact(c){
+  txt("cth",c.heading);
+  const wa=String(c.whatsapp||"").replace(/\D/g,""),ph=String(c.phone||c.whatsapp||""),pd=ph.replace(/\D/g,"");
+  if(wa)window.EMDRA_WA=wa;
+  const row=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`,ph2=(v,d)=>String(v||"").trim()?esc(v):`<span class="ph2">${d}</span>`;
+  const mail=String(c.email||"").trim();
+  $("info").innerHTML=row("Studio",ph2(c.address,"Address to add"))
+   +(wa?row("WhatsApp",`<a class="wa-l" href="https://wa.me/${wa}" rel="noopener">${esc(c.whatsapp)}</a>`):"")
+   +(pd?row("Phone",`<a class="wa-l" href="tel:+${pd}">${esc(ph)}</a>`):"")
+   +(mail?row("Email",`<a class="wa-l" href="mailto:${esc(mail)}">${esc(mail)}</a>`):"")
+   +row("Hours",ph2(c.hours,"Hours to add"));
+  if(wa)document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a=>a.href="https://wa.me/"+wa);
+  const S=list(c.socials).filter(x=>url(x.url));
+  $("fcon").innerHTML=`<li><a href="#contact">Book a consultation</a></li>`
+   +(wa?`<li><a href="https://wa.me/${wa}" rel="noopener">WhatsApp ${esc(c.whatsapp)}</a></li>`:"")
+   +(mail?`<li><a href="mailto:${esc(mail)}">${esc(mail)}</a></li>`:"")
+   +(S.length?S.map(x=>`<li><a href="${esc(url(x.url))}" rel="noopener" target="_blank">${esc(x.name||x.url)}</a></li>`).join(""):`<li class="mut">Social links to add</li>`);
+  const T=(Array.isArray(c.project_types)?c.project_types:[]).map(x=>typeof x==="object"?x&&x.name:x).filter(Boolean);
+  if(T.length)$("f-type").innerHTML=T.map(x=>`<option>${esc(x)}</option>`).join("");
+ }
+};
+let late=false;
+const names=Object.keys(apply);
+const load=Promise.all(names.map(get)).then(D=>{if(late)return;D.forEach((d,i)=>{if(d&&typeof d==="object")try{apply[names[i]](d)}catch(e){console.warn("EMDRA content",names[i],e)}})});
+return Promise.race([load,new Promise(r=>setTimeout(()=>{late=true;r()},3500))]);
+})();
+
+</script>
+<script>
+EMDRA_READY.then(()=>{
 const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const walk=$("walk"),stage=$("stage"),frame=$("frame"),scs=[...frame.children],imgs=scs.map(s=>s.firstElementChild);
-const NAMES=["Kitchen","Dining room","Lobby","Bedroom","Living room","Café"];
+const NAMES=scs.map(s=>s.dataset.name||"");
 // each room drifts toward the doorway that leads on (ox, oy in %), then the camera pushes through it
-const S=[
- {a:[1.04,-1.2,0],b:[1.16,1.2,-.8],ox:66,oy:44},
- {a:[1.04,1.2,.4],b:[1.16,-.8,-.4],ox:81,oy:45},
- {a:[1.03,0,.8],b:[1.15,0,-.8],ox:49,oy:52},
- {a:[1.04,-1,0],b:[1.16,1.2,-.4],ox:38,oy:46},
- {a:[1.04,1,.6],b:[1.16,-1,-.4],ox:20,oy:40},
- {a:[1.04,-1,0],b:[1.14,1,-.6],ox:42,oy:42}
-];
+const MOV=[[[1.04,-1.2,0],[1.16,1.2,-.8]],[[1.04,1.2,.4],[1.16,-.8,-.4]],[[1.03,0,.8],[1.15,0,-.8]],[[1.04,-1,0],[1.16,1.2,-.4]],[[1.04,1,.6],[1.16,-1,-.4]],[[1.04,-1,0],[1.14,1,-.6]]];
+const S=scs.map((s,i)=>({a:MOV[i%6][0],b:MOV[i%6][1],ox:+(s.dataset.ox||50),oy:+(s.dataset.oy||45)}));
 const D=5,T=1.6,N=S.length,TOT=N*D,SPAN=N*D-T-.4;
 const eo=t=>1-Math.pow(1-t,3),ei=t=>t*t*t,es=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=v=>Math.max(0,Math.min(1,v));
 let time=T,target=T,p=0,last=null,cur=0,ready=false,px=0,py=0,sx=0,sy=0,clock=0;
@@ -467,7 +547,7 @@ addEventListener("scroll",()=>requestAnimationFrame(mrun),{passive:true});mrun()
 const form=$("form"),ok=$("ok"),live=!/claude|anthropic|localhost/.test(location.hostname)&&location.protocol.startsWith("http");
 const say=(m,bad)=>{ok.textContent=m;ok.className=bad?"bad":"";ok.style.display="block"};
 const waText=()=>{const f=new FormData(form);return ["Assalam o Alaikum EMDRA, I'd like a consultation.","Name: "+(f.get("name")||""),"Phone: "+(f.get("phone")||""),"Project: "+(f.get("type")||""),"City: "+(f.get("city")||""),f.get("msg")?"About: "+f.get("msg"):""].filter(Boolean).join("\n")};
-$("fwa").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/923216519133?text="+encodeURIComponent(waText());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+$("fwa").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/"+(window.EMDRA_WA||"923216519133")+"?text="+encodeURIComponent(waText());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
 form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;
  if(!live){say("This preview can't send requests. On the live site this goes straight to the studio.");return}
  const b=$("fsend");b.disabled=true;b.textContent="Sending…";
@@ -475,10 +555,10 @@ form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValid
   if(!r.ok)throw 0;form.reset();say("Thank you. Your request has reached the studio, and we'll call you within one working day.")}
  catch(err){say("Your request didn't send. Please try again, or send it on WhatsApp.",true)}
  finally{b.disabled=false;b.textContent="Request a consultation"}});
-}
+});
 </script>
 <script>
-{
+EMDRA_READY.then(()=>{
 const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 // menu
 const mb=$("menub"),nav=$("nav");
@@ -497,7 +577,7 @@ $("pprev").onclick=()=>st(-1);$("pnext").onclick=()=>st(1);
 tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")st(1);if(e.key==="ArrowLeft")st(-1)});
 // year
 $("yr").textContent=new Date().getFullYear();
-}
+});
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
