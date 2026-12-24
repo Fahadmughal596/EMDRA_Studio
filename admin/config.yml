@@ -1,8 +1,8 @@
-# EMDRA Design Studio admin panel (Sveltia CMS).
+# EMDRA Design Studio admin panel (Decap CMS).
+# Sign-in is by email and password through Netlify Identity; Git Gateway saves to GitHub.
 # Every save is a commit to GitHub; Netlify then publishes the site again in about a minute.
 backend:
-  name: github
-  repo: Fahadmughal596/EMDRA_Studio
+  name: git-gateway
   branch: main
   commit_messages:
     create: "Admin: add {{slug}}"

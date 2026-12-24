@@ -69,7 +69,7 @@ The page opens on the EMDRA logo. When a visitor scrolls, the screen stays fixed
 │   ├── projects.json    Projects
 │   ├── process.json     Process steps
 │   └── showcase.json    Floor plan text, before and after photos, client review
-├── admin/          Admin panel (Sveltia CMS)
+├── admin/          Admin panel (Decap CMS, email sign-in)
 │   ├── index.html       Opens the panel at /admin
 │   └── config.yml       What the panel can edit, and where it saves
 ├── 404.html        Page shown for an address that doesn't exist
@@ -134,40 +134,33 @@ The form in the contact section is a [Netlify Form](https://docs.netlify.com/man
 
 ## Admin panel
 
-The site has an admin panel at **https://emdra-studio.netlify.app/admin/**. It changes text, numbers, contact details and photos without touching code.
+The site has an admin panel at **https://emdra-studio.netlify.app/admin/**. It changes text, numbers, contact details and photos without touching code. Editors sign in with an **email and password**. They don't need a GitHub account.
 
-It runs on [Sveltia CMS](https://sveltiacms.app), a free, open-source panel for static sites. There is no database and no server: every save is a commit to this GitHub repository, and Netlify publishes the site again on its own, usually within a minute or two.
+It runs on [Decap CMS](https://decapcms.org), a free, open-source panel for static sites, with [Netlify Identity](https://docs.netlify.com/manage/security/secure-access-to-sites/identity/overview/) for sign-in and [Git Gateway](https://docs.netlify.com/manage/security/secure-access-to-sites/git-gateway/) for saving. There is no database: every save is a commit to this GitHub repository, and Netlify publishes the site again on its own, usually within a minute or two.
+
+Netlify marks Git Gateway as deprecated: it keeps working and gets security fixes, but no new features. Netlify Identity remains a supported service.
+
+### One-time setup
+
+1. **Link the repository.** In Netlify, open the **emdra-studio** project → **Project configuration** → **Build & deploy** → **Continuous deployment** → **Link repository**. Choose GitHub and `Fahadmughal596/EMDRA_Studio`, branch `main`. Leave the build command empty and set the publish directory to `.`. From now on, every push and every admin save publishes the site.
+2. **Turn on Identity.** In the project, open **Identity** (or **Project configuration → Identity**) and press **Enable Identity**.
+3. **Invite only.** Under Identity settings → **Registration**, choose **Invite only**, so nobody can sign themselves up.
+4. **Turn on Git Gateway.** Under Identity → **Services** → **Git Gateway**, press **Enable Git Gateway** and allow access to the repository.
+5. **Invite editors.** Open the **Identity** tab, press **Invite users** and enter each editor's email.
+6. The editor opens the invite email, sets a password, and lands in the admin panel. Next time, they sign in at `/admin/` with that email and password.
 
 ### Who can sign in
 
-Only GitHub accounts with write access to `Fahadmughal596/EMDRA_Studio`. To give a team member access, add them under the repository's **Settings → Collaborators**.
-
-### One-time setup: "Sign in with GitHub" (recommended)
-
-Do this once. After it, signing in is one button.
-
-1. Signed in to GitHub as the repository owner, open **Settings → Developer settings → OAuth Apps → New OAuth App**.
-2. Fill in:
-   - Application name: `EMDRA Admin`
-   - Homepage URL: `https://emdra-studio.netlify.app`
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-3. Press **Register application**. Copy the **Client ID**, then press **Generate a new client secret** and copy the secret. GitHub shows the secret only once.
-4. In Netlify, open the **emdra-studio** project → **Project configuration** → **Access & security** (called **Security** on some accounts) → **OAuth**. This is not the Identity section.
-5. Under **Authentication providers**, press **Install provider**, choose **GitHub**, paste the Client ID and the secret, and save.
-6. Open `/admin/` and press **Sign in with GitHub**.
-
-Keep the client secret private. It goes only into Netlify, never into this repository.
-
-### Without the setup: sign in with a token
-
-On the admin sign-in screen, press **Sign in with token**. The dialog links to GitHub's token page with the right permissions chosen. Create a fine-grained token for this repository with **Contents: Read and write**, and paste it into the dialog. Treat the token like a password.
+Only people you invite in Netlify Identity. Remove someone from the Identity tab to take away their access. A forgotten password can be reset from the sign-in box.
 
 ### Making a change
 
-1. Open `/admin/`, then **Website**.
+1. Open `/admin/`, sign in, then open **Website**.
 2. Open a part, for example **Contact details** or **Projects**.
 3. Change the text, or press a photo field to upload a new photo.
-4. Press **Save**. The live site shows the change once Netlify finishes publishing.
+4. Press **Publish**. The live site shows the change once Netlify finishes publishing.
+
+Each save starts a new Netlify deploy, which counts towards the team's Netlify usage. Group several changes into one save where you can.
 
 ### If you also edit the code on a computer
 
