@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMDRA Design Studio website</title>
+<meta name="claude:search" content="A website design for EMDRA Design Studio, an architecture, interior design and construction practice. It opens on the gold EMDRA logo and a scroll-driven walk through one home, room by room, then sets out the studio's mission, services, selected projects, process, a floor plan and a before and after, and a consultation form with a WhatsApp option. Black, stone and restrained gold, with classical serif type, like an established architecture practice's site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;350;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/kitchen.jpg">
+<meta name="description" content="EMDRA Design Studio: architecture, interior design, construction, 2D plans and graphic design. Book a consultation on WhatsApp +92 321 6519133 or at emdradesignstudio@gmail.com.">
+<meta name="theme-color" content="#141213">
+<meta property="og:title" content="EMDRA Design Studio">
+<meta property="og:description" content="Architecture, interior design and construction, under one roof.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/emdra-mark.png" type="image/png">
+<link rel="apple-touch-icon" href="img/emdra-mark.png">
+<link rel="canonical" href="https://emdra-studio.netlify.app/">
+<meta property="og:url" content="https://emdra-studio.netlify.app/">
+<style>
+:root{color-scheme:dark;--bk:#141213;--bk2:#1c1a19;--ink:#f0ebe2;--mut:#a8a094;--line:#34302c;--gold:#c8a35c;--goldl:#e2c98d;--stone:#ebe6dc;--stone2:#dfd8cb;--sink:#1e1b18;--smut:#5f574c;--gdark:#7d5f27;--gg:linear-gradient(100deg,#a8792c 0%,#e9cd7e 40%,#c9a04a 65%,#f0d892 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bk);color:var(--ink);font:17px/1.65 Jost,system-ui,sans-serif;font-weight:350;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.005em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.sec{padding-block:clamp(84px,11vw,168px)}
+.light{background:var(--stone);color:var(--sink)}
+.light .mut{color:var(--smut)}
+.mut{color:var(--mut)}
+h2{font-size:clamp(40px,5.4vw,84px)}
+.kick{font-size:15px;color:var(--gold);margin-bottom:22px;display:block}
+.light .kick{color:var(--gdark)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+.hd.solid{background:rgba(20,18,19,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+.hd .wrap{display:flex;align-items:center;gap:28px;height:78px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;transition:opacity .4s}
+.mark img:first-child{height:42px;width:auto}.mark img:last-child{height:19px;width:auto}
+#nav{display:flex;gap:30px;margin-left:auto;font-size:15px}
+#nav a{text-decoration:none;color:#ddd5c8;padding:8px 0;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 1px no-repeat;transition:background-size .5s,color .3s}
+#nav a:hover{color:#fff;background-size:100% 1px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--gold);color:var(--goldl);text-decoration:none;font-size:15px;letter-spacing:.01em;transition:background .4s,color .4s;border-radius:0}
+.cta:hover{background:var(--gold);color:#16130e}
+.cta.fill{background:var(--gold);color:#16130e}.cta.fill:hover{background:var(--goldl)}
+#menub{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line);background:transparent;cursor:pointer}
+#menub i{display:block;width:20px;height:1px;background:var(--ink);margin:5px auto;transition:transform .4s}
+body.menu #menub i:first-child{transform:translateY(3px) rotate(45deg)}body.menu #menub i:last-child{transform:translateY(-3px) rotate(-45deg)}
+@media(max-width:940px){#menub{display:block}.hd .cta{display:none}#nav{position:fixed;inset:78px 0 auto;flex-direction:column;gap:0;background:var(--bk);border-bottom:1px solid var(--line);padding:10px max(5vw,18px) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s}#nav a{font:500 30px "Cormorant Garamond",serif;padding:12px 0;border-bottom:1px solid var(--line);background:none}body.menu #nav{opacity:1;visibility:visible;transform:none}body.menu .hd{background:var(--bk)}}
+@media(max-width:420px){.mark img:last-child{display:none}}
+/* walk */
+.walk{position:relative;height:calc(var(--n,7)*100svh);background:#0b0a09}.stage{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden}
+.frame{position:absolute;inset:0;will-change:transform}
+.sc{position:absolute;inset:0;overflow:hidden;opacity:0}
+.sc img{position:absolute;left:-3%;top:-3%;width:106%;height:106%;max-width:none;object-fit:cover;will-change:transform}
+.glc,.dust{position:absolute;inset:0;width:100%;height:100%;display:block}.dust{pointer-events:none;mix-blend-mode:screen}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.62),transparent 34%),linear-gradient(to bottom,rgba(0,0,0,.4),transparent 18%)}
+.room{position:absolute;left:max(5vw,18px);right:0;bottom:clamp(86px,12vh,130px);z-index:5;font:italic 500 clamp(56px,9.5vw,148px)/1.04 "Cormorant Garamond",serif;height:1.1em;overflow:hidden;color:#f4efe6}
+.room span{position:absolute;left:0;top:0;white-space:nowrap;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.room span.out{transform:translateY(-100%);opacity:0}.room span.in0{transform:translateY(100%);opacity:0;transition:none}
+.bar{position:absolute;left:max(5vw,18px);right:max(5vw,18px);bottom:clamp(26px,4vh,44px);z-index:5}
+.segs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.seg{background:none;border:0;padding:14px 0 6px;cursor:pointer;text-align:left;color:rgba(244,239,230,.6);font-size:13px;display:flex;flex-direction:column;gap:8px;min-height:44px}
+.seg i{display:block;height:1px;background:rgba(244,239,230,.28);position:relative;overflow:hidden}
+.seg i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0)}
+.seg.on{color:#f4efe6}
+@media(max-width:600px){.seg span{display:none}.seg{padding-top:20px}}
+.intro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:40px;background:radial-gradient(60% 55% at 50% 48%,rgba(12,11,10,.5),rgba(12,11,10,.88));pointer-events:none}
+.intro img{width:min(520px,72vw);height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.6))}
+.hint{display:grid;justify-items:center;gap:12px;color:#d8cfbf;font-size:14px}
+.hint i{width:1px;height:60px;background:rgba(241,236,226,.22);position:relative;overflow:hidden}
+.hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:drip 2s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes drip{to{top:100%}}
+.outro{position:absolute;inset:0;z-index:6;display:grid;place-items:center;align-content:center;gap:28px;text-align:center;background:radial-gradient(60% 55% at 50% 50%,rgba(12,11,10,.55),rgba(12,11,10,.88));opacity:0;visibility:hidden}
+.outro img{width:min(140px,30vw);height:auto}
+.outro p{font:italic 500 clamp(40px,5.6vw,84px)/1.02 "Cormorant Garamond",serif;color:var(--ink)}
+#load{position:absolute;inset:0;z-index:20;background:#0b0a09;display:grid;place-items:center;transition:opacity 1.2s .1s,visibility 1.2s .1s}
+#load.done{opacity:0;visibility:hidden}
+#load div{width:min(320px,64vw);display:grid;gap:24px}#load img{width:100%;height:auto}
+#load i{height:1px;background:var(--line);position:relative}
+#load i b{position:absolute;inset:0;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform .4s}
+/* studio */
+.studio .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(30px,6vw,100px);align-items:start}
+.studio .mono{width:74px;height:auto;margin-bottom:26px;filter:brightness(.55) sepia(.4)}
+#mtext{font:500 clamp(28px,3.2vw,48px)/1.16 "Cormorant Garamond",serif;color:var(--sink)}
+#mtext span{color:#b4aa9b;transition:color .5s}#mtext span.on{color:var(--sink)}#mtext span.g.on{color:var(--gdark);font-style:italic}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(60px,8vw,110px);border-top:1px solid #c9c0b0}
+.fact{padding:26px 22px 0 0;border-right:1px solid #d3cbbd;display:grid;gap:6px}.fact:last-child{border-right:0}
+.fact b{font:500 clamp(44px,5vw,72px)/1 "Cormorant Garamond",serif;color:#b7ad9d}
+.fact span{font-size:14px;color:var(--smut)}
+.fact em{font-style:normal;font-size:12px;color:var(--gdark)}
+@media(max-width:860px){.studio .top{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-right:0}.fact{padding-bottom:22px}}
+/* services */
+.svh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,70px)}
+.svh p{max-width:34ch;color:var(--mut)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.slist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.srow{border-bottom:1px solid var(--line)}
+.srow a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:baseline;padding:26px 0;text-decoration:none;transition:padding .5s cubic-bezier(.2,.8,.2,1)}
+.srow h3{font-size:clamp(32px,3.4vw,52px);color:#cfc7ba;transition:color .4s}
+.srow p{grid-column:1/-1;color:var(--mut);font-size:15.5px;max-width:52ch;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .5s}
+.srow .ar{width:44px;height:44px;border:1px solid var(--line);display:grid;place-items:center;transition:background .4s,border-color .4s,transform .5s}
+.srow .ar svg{width:16px;stroke:currentColor;fill:none;stroke-width:1.4}
+.srow.on h3{color:var(--ink)}.srow.on p{max-height:120px;opacity:1}.srow.on a{padding-left:12px}.srow.on .ar{background:var(--gold);border-color:var(--gold);color:#16130e;transform:rotate(-45deg)}
+.spv{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden;background:var(--bk2)}
+.spv img{width:100%;height:100%;object-fit:cover}
+.spv.show img{animation:rv 1.1s cubic-bezier(.7,0,.2,1)}
+@keyframes rv{from{clip-path:inset(0 0 100% 0);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}.spv{position:relative;top:0;aspect-ratio:4/3;order:-1}.srow p{max-height:none;opacity:1}}
+/* projects */
+.ph{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.pnav{display:flex;gap:8px}
+.pnav button{width:52px;height:52px;border:1px solid #c3baa9;background:transparent;cursor:pointer;color:var(--sink);transition:background .3s,color .3s}
+.pnav button:hover{background:var(--sink);color:var(--stone)}
+.ptrack{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
+.ptrack::-webkit-scrollbar{display:none}
+.pj{flex:none;width:min(80vw,560px);scroll-snap-align:start;display:grid;gap:16px;text-decoration:none;color:var(--sink)}
+.pj:first-child{margin-left:max(0px,calc((100vw - 1320px)/2))}
+.pj .im{aspect-ratio:5/4;overflow:hidden;background:var(--stone2)}
+.pj .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.pj:hover .im img{transform:scale(1.05)}
+.pj .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid #c9c0b0;padding-top:14px}
+.pj h3{font-size:clamp(26px,2.4vw,34px)}
+.pj span{font-size:14px;color:var(--smut);text-align:right}
+.pnote{margin-top:22px;font-size:13px}
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.steps li{padding:30px 26px 0 0;border-right:1px solid var(--line);display:grid;gap:14px;align-content:start}
+.steps li:last-child{border-right:0}
+.steps b{font:500 18px "Cormorant Garamond",serif;color:var(--gold)}
+.steps h3{font-size:clamp(28px,2.6vw,38px)}
+.steps p{font-size:15.5px;color:var(--mut)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-right:0;border-bottom:1px solid var(--line);padding-bottom:26px}}
+/* plan + compare */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.duo h3{font-size:clamp(28px,2.8vw,40px);margin:22px 0 6px}
+.pbox{background:#191715;padding:clamp(14px,2.4vw,34px);border:1px solid var(--line)}
+.pbox svg{display:block;width:100%;height:auto}
+.pl{fill:none;stroke:#efe9df;stroke-linecap:square}.pa{fill:none;stroke:var(--gold);stroke-width:1.3}.pf{fill:none;stroke:#8c8377;stroke-width:1}.pt{fill:#efe9df;font:italic 500 22px "Cormorant Garamond",serif}.dim{stroke:#8c8377;stroke-width:.8;fill:none}
+.cmp{position:relative;aspect-ratio:796/1024;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .aft{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x,50%);width:1px;background:#f4efe6;pointer-events:none}
+.cmp .kn{position:absolute;top:50%;left:var(--x,50%);width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--gold);color:#16130e;display:grid;place-items:center;pointer-events:none;font-size:18px}
+.cmp .tg{position:absolute;bottom:14px;font:italic 500 24px "Cormorant Garamond",serif;color:#f4efe6;text-shadow:0 2px 14px rgba(0,0,0,.5);pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+/* words */
+.words{text-align:center}
+.words blockquote{margin:0 auto;max-width:900px;font:italic 500 clamp(30px,3.6vw,52px)/1.18 "Cormorant Garamond",serif;color:#8f8677}
+.words p{margin-top:24px;font-size:13px;color:var(--gdark)}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px)}
+.ct h2{font-size:clamp(48px,6.4vw,104px)}
+.info{display:grid;gap:22px;margin-top:40px;border-top:1px solid var(--line);padding-top:28px}
+.info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;font-size:15.5px}
+.info dt{color:var(--mut)}.info dd{margin:0}
+.info .ph2{color:#7b7367}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 28px;align-content:start}
+.f{display:grid;gap:6px;font-size:13.5px;color:var(--mut)}
+.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{border:0;border-bottom:1px solid #4a443d;background:transparent;padding:10px 0;font-size:18px;min-height:50px;border-radius:0;color:var(--ink)}
+.f select{appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--gold) 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--gold) 50%) right 0 center/7px 7px no-repeat}
+.f select option{background:var(--bk)}
+.f textarea{min-height:96px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-bottom-color:var(--gold)}
+
+#ok{display:none;grid-column:1/-1;color:var(--goldl);font-size:15px}#ok.bad{color:#e7a08a}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.fbtn{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}.fbtn .cta{min-height:56px;padding:0 30px;font-size:16px;cursor:pointer}.wa-l{text-decoration:none;border-bottom:1px solid var(--gold)}
+.waf{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:70;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;background:var(--gold);color:#16130e;text-decoration:none;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .4s,background .3s}.waf:hover{background:var(--goldl);transform:translateY(-3px)}.waf svg{width:22px;height:22px}@media(max-width:600px){.waf span{display:none}.waf{padding:0 16px}}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);padding-block:56px 34px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:40px}
+footer img{width:170px;height:auto}
+footer h4{font:400 14px Jost,sans-serif;color:var(--mut);margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer ul a{text-decoration:none;color:#d8d0c4}footer ul a:hover{color:var(--goldl)}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:22px;margin-top:10px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#mtext span{color:var(--sink)}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd"><div class="wrap">
+ <a class="mark" id="mark" href="#top" aria-label="EMDRA Design Studio, home"><img src="img/emdra-mark.png" alt=""><img src="img/emdra-word.png" alt=""></a>
+ <nav id="nav" aria-label="Main"><a href="#studio">Studio</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+ <a class="cta" href="#contact">Book a consultation</a>
+ <button id="menub" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+<main id="top">
+<div class="walk" id="walk" style="--n:7">
+ <div class="stage" id="stage" role="region" aria-label="Scroll to walk through one home, room by room">
+  <div class="frame" id="frame">
+   <div class="sc"><img src="img/kitchen.jpg" alt="Kitchen with bottle-green cabinets, terrazzo counters and an oak table in morning light"></div>
+   <div class="sc"><img src="img/dining.jpg" alt="Dining room with a walnut table, cane chairs and a paper pendant, an arch leading out"></div>
+   <div class="sc"><img src="img/lobby.jpg" alt="Lobby with a curved staircase, a stone table with dried branches and an arch to the bedroom"></div>
+   <div class="sc"><img src="img/bedroom-wide.jpg" alt="Bedroom with plaster walls, an arched niche, linen bedding and sheer curtains in golden light"></div>
+   <div class="sc"><img src="img/living.jpg" alt="Living room with limewash walls, a boucle sofa, a green velvet armchair and an olive tree"></div>
+   <div class="sc"><img src="img/cafe.jpg" alt="Café with teal walls, a terracotta counter, marble tables and globe lights"></div>
+  </div>
+  <div class="intro" id="intro"><img src="img/emdra-logo.png" alt="EMDRA Design Studio, architecture, interior, construction"><div class="hint"><span>Scroll to walk in</span><i></i></div></div>
+  <div class="room" id="room" aria-live="polite"><span>Kitchen</span></div>
+  <div class="bar" id="bar"><div class="segs" id="segs">
+    <button class="seg on" aria-label="Go to kitchen"><i><b></b></i><span>Kitchen</span></button>
+    <button class="seg" aria-label="Go to dining"><i><b></b></i><span>Dining</span></button>
+    <button class="seg" aria-label="Go to lobby"><i><b></b></i><span>Lobby</span></button>
+    <button class="seg" aria-label="Go to bedroom"><i><b></b></i><span>Bedroom</span></button>
+    <button class="seg" aria-label="Go to living"><i><b></b></i><span>Living</span></button>
+    <button class="seg" aria-label="Go to café"><i><b></b></i><span>Café</span></button>
+  </div></div>
+  <div class="outro" id="outro"><img src="img/emdra-mark.png" alt=""><p>Designed, drawn and built<br>by one studio.</p><a class="cta fill" href="#contact">Book a consultation</a></div>
+  <div id="load"><div><img src="img/emdra-logo.png" alt="EMDRA Design Studio"><i><b id="lb"></b></i></div></div>
+ </div>
+</div>
+
+<section class="sec light studio" id="studio"><div class="wrap">
+ <div class="top">
+  <div><img class="mono" src="img/emdra-mark.png" alt=""><span class="kick">The studio</span><h2>Architecture, interiors and construction, under one roof.</h2></div>
+  <div><p id="mtext"><span>Our</span> <span>mission</span> <span>is</span> <span>to</span> <span>create</span> <span>innovative,</span> <span>functional,</span> <span>and</span> <span>aesthetically</span> <span>pleasing</span> <span>architectural</span> <span>and</span> <span>interior</span> <span>design</span> <span>solutions</span> <span>that</span> <span class="g">transform</span> <span class="g">spaces</span> <span class="g">and</span> <span class="g">improve</span> <span class="g">people&#39;s</span> <span class="g">lifestyles</span> <span>through</span> <span>creativity,</span> <span>quality,</span> <span>and</span> <span>client-focused</span> <span>services.</span></p></div>
+ </div>
+ <div class="facts">
+  <div class="fact"><b>—</b><span>Years of practice</span><em>To add</em></div>
+  <div class="fact"><b>—</b><span>Projects completed</span><em>To add</em></div>
+  <div class="fact"><b>—</b><span>Square feet designed</span><em>To add</em></div>
+  <div class="fact"><b>—</b><span>Cities</span><em>To add</em></div>
+ </div>
+</div></section>
+
+<section class="sec" id="services"><div class="wrap">
+ <div class="svh"><div><span class="kick">Services</span><h2>What we do</h2></div><p>One team from the first sketch to the final coat of paint.</p></div>
+ <div class="sgrid">
+  <ul class="slist">
+   <li class="srow" data-img="img/lobby.jpg" data-alt="Double-height lobby with a curved staircase"><a href="#contact"><h3>Architecture</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>New homes and buildings, planned from the plot up, with drawings ready for approval.</p></a></li>
+   <li class="srow" data-img="img/living.jpg" data-alt="Living room with limewash walls and an olive tree"><a href="#contact"><h3>Interior design</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>Layouts, finishes, lighting and furniture for homes, offices, shops and cafés.</p></a></li>
+   <li class="srow" data-img="img/before.jpg" data-alt="A room under construction with bare cement walls"><a href="#contact"><h3>Construction</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>We build what we design, managing the site from foundations to final finish.</p></a></li>
+   <li class="srow" data-img="img/dining.jpg" data-alt="Dining room with an arched doorway"><a href="#contact"><h3>2D design</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>Measured floor plans, elevations and working drawings your contractor can build from.</p></a></li>
+   <li class="srow" data-img="img/materials.jpg" data-alt="Material board of fabrics, stone, wood and brass"><a href="#contact"><h3>Graphic design</h3><span class="ar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></span><p>Logos, signage and print that carry your space's character into your brand.</p></a></li>
+  </ul>
+  <div class="spv" id="spv"><img src="img/lobby.jpg" alt="Double-height lobby with a curved staircase"></div>
+ </div>
+</div></section>
+
+<section class="sec light" id="projects">
+ <div class="wrap ph"><div><span class="kick">Selected work</span><h2>Projects</h2></div><div class="pnav"><button id="pprev" aria-label="Previous project">&#8592;</button><button id="pnext" aria-label="Next project">&#8594;</button></div></div>
+ <div class="ptrack" id="ptrack" tabindex="0" aria-label="Projects">
+  <a class="pj" href="#contact"><div class="im"><img src="img/kitchen.jpg" alt="Courtyard residence" loading="lazy"></div><div class="row"><h3>Courtyard residence</h3><span>Interior · Lahore</span></div></a>
+  <a class="pj" href="#contact"><div class="im"><img src="img/bedroom.jpg" alt="Arched bedroom suite" loading="lazy"></div><div class="row"><h3>Arched bedroom suite</h3><span>Interior · DHA</span></div></a>
+  <a class="pj" href="#contact"><div class="im"><img src="img/cafe.jpg" alt="Corner café" loading="lazy"></div><div class="row"><h3>Corner café</h3><span>Fit-out and identity</span></div></a>
+  <a class="pj" href="#contact"><div class="im"><img src="img/dining.jpg" alt="Family dining hall" loading="lazy"></div><div class="row"><h3>Family dining hall</h3><span>Interior and 2D plans</span></div></a>
+  <a class="pj" href="#contact"><div class="im"><img src="img/lobby.jpg" alt="Stair hall residence" loading="lazy"></div><div class="row"><h3>Stair hall residence</h3><span>Architecture</span></div></a>
+ </div>
+ <p class="wrap mut pnote">Sample projects and photos for this design. Your own projects and photos replace them.</p>
+</section>
+
+<section class="sec" id="process"><div class="wrap">
+ <div class="svh"><div><span class="kick">Process</span><h2>How a project runs</h2></div><p>A clear fee before work begins, and a site visit at every stage.</p></div>
+ <ol class="steps">
+  <li><b>01</b><h3>Consultation</h3><p>We visit the site, listen, measure and agree the brief and budget.</p></li>
+  <li><b>02</b><h3>Plans</h3><p>Measured 2D plans and layout options, so the space works before it looks.</p></li>
+  <li><b>03</b><h3>Design</h3><p>3D views, materials you can touch and a costed list, revised until approved.</p></li>
+  <li><b>04</b><h3>Build and handover</h3><p>Our own site team builds, finishes and hands over a ready space.</p></li>
+ </ol>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap duo">
+ <div><div class="pbox" id="planbox"><svg viewBox="0 0 640 520" role="img" aria-label="A floor plan drawing itself: walls, doors, furniture and room names">
+   <g id="L0" class="pl" stroke-width="7"><path d="M40 40H600V480H40Z"/><path d="M330 40V160M330 220V300M330 360V480M40 300H120M190 300H330M330 260H420M490 260H600M200 300V480" stroke-width="4"/></g>
+   <g id="L1" class="pa"><path d="M120 300A70 70 0 0 1 190 230M330 160A60 60 0 0 1 390 220M420 260A70 70 0 0 0 490 190M330 300A60 60 0 0 1 390 360"/><path d="M150 40H280M400 40H540M600 320V430M40 90V230" stroke-width="5" style="stroke:#16130f"/><path d="M150 40H280M400 40H540M600 320V430M40 90V230"/></g>
+   <g id="L2" class="pf"><rect x="70" y="200" width="190" height="62" rx="8"/><rect x="70" y="188" width="190" height="16" rx="5"/><rect x="120" y="110" width="96" height="52" rx="26"/><rect x="250" y="70" width="56" height="90" rx="4"/><circle cx="240" cy="88" r="9"/><circle cx="240" cy="140" r="9"/><path d="M350 60H580V96H350ZM350 96H386V230"/><circle cx="560" cy="78" r="11"/><rect x="420" y="130" width="100" height="60" rx="5"/><rect x="390" y="320" width="150" height="140" rx="6"/><rect x="400" y="330" width="60" height="28" rx="6"/><rect x="470" y="330" width="60" height="28" rx="6"/><rect x="60" y="400" width="66" height="66" rx="6"/><ellipse cx="160" cy="330" rx="18" ry="14"/><rect x="220" y="430" width="96" height="36" rx="3"/><circle cx="268" cy="410" r="13"/></g>
+   <g id="L3"><path class="dim" d="M40 505H600M40 499V511M600 499V511"/><text class="pt" x="180" y="150" text-anchor="middle">Living</text><text class="pt" x="465" y="122" text-anchor="middle">Kitchen</text><text class="pt" x="465" y="300" text-anchor="middle">Bedroom</text><text class="pt" x="120" y="380" text-anchor="middle">Bath</text><text class="pt" x="265" y="380" text-anchor="middle">Study</text></g>
+  </svg></div><h3>On paper first</h3><p class="mut">Every project begins as a measured plan.</p></div>
+ <div><div class="cmp" id="cmp">
+  <img src="img/before.jpg" alt="The living room before: bare cement walls and a concrete floor" loading="lazy">
+  <img class="aft" src="img/living.jpg" alt="The living room after: limewash walls, a boucle sofa and an olive tree" loading="lazy">
+  <div class="ln"></div><div class="kn">&#8596;</div>
+  <span class="tg" style="left:16px">Before</span><span class="tg" style="right:16px">After</span>
+  <input type="range" id="bax" min="0" max="100" value="50" aria-label="Compare before and after">
+ </div><h3>Before and after</h3><p class="mut">Drag across the photo.</p></div>
+</div></section>
+
+<section class="sec light words"><div class="wrap">
+ <blockquote>A client's words about working with EMDRA will go here.</blockquote>
+ <p>Space for real, permitted client reviews</p>
+</div></section>
+
+<section class="sec" id="contact"><div class="wrap ct">
+ <div>
+  <span class="kick">Contact</span><h2>Start with a consultation.</h2>
+  <dl class="info">
+   <div><dt>Studio</dt><dd class="ph2">Address to add</dd></div>
+   <div><dt>WhatsApp</dt><dd><a class="wa-l" href="https://wa.me/923216519133" rel="noopener">+92 321 6519133</a></dd></div>
+   <div><dt>Phone</dt><dd><a class="wa-l" href="tel:+923216519133">+92 321 6519133</a></dd></div>
+   <div><dt>Email</dt><dd><a class="wa-l" href="mailto:emdradesignstudio@gmail.com">emdradesignstudio@gmail.com</a></dd></div>
+   <div><dt>Hours</dt><dd class="ph2">Hours to add</dd></div>
+  </dl>
+ </div>
+ <form id="form" name="consultation" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="consultation">
+  <input type="hidden" name="subject" value="New consultation request from the EMDRA website">
+  <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+  <label class="f" for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+  <label class="f" for="f-phone">Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel" required></label>
+  <label class="f" for="f-type">Project<select id="f-type" name="type"><option>New building</option><option>Interior design</option><option>Construction</option><option>2D plans</option><option>Graphic design</option></select></label>
+  <label class="f" for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+  <label class="f" for="f-city">City<input id="f-city" name="city" autocomplete="address-level2"></label>
+  <label class="f full" for="f-msg">About the project<textarea id="f-msg" name="msg"></textarea></label>
+  <div class="fbtn"><button class="cta fill" type="submit" id="fsend">Request a consultation</button><button class="cta" type="button" id="fwa">Send on WhatsApp</button></div>
+  <p id="ok" role="status"></p>
+ </form>
+</div></section>
+</main>
+<a class="waf" href="https://wa.me/923216519133" rel="noopener" aria-label="Message EMDRA on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+<footer><div class="wrap">
+ <div><img src="img/emdra-logo.png" alt="EMDRA Design Studio"></div>
+ <div><h4>Studio</h4><ul><li><a href="#studio">About</a></li><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li></ul></div>
+ <div><h4>Contact</h4><ul><li><a href="#contact">Book a consultation</a></li><li><a href="https://wa.me/923216519133" rel="noopener">WhatsApp +92 321 6519133</a></li><li><a href="mailto:emdradesignstudio@gmail.com">emdradesignstudio@gmail.com</a></li><li class="mut">Social links to add</li></ul></div>
+ <div class="legal"><span>© <span id="yr">2026</span> EMDRA Design Studio</span><span>Architecture · Interior · Construction</span></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const walk=$("walk"),stage=$("stage"),frame=$("frame"),scs=[...frame.children],imgs=scs.map(s=>s.firstElementChild);
+const NAMES=["Kitchen","Dining room","Lobby","Bedroom","Living room","Café"];
+// each room drifts toward the doorway that leads on (ox, oy in %), then the camera pushes through it
+const S=[
+ {a:[1.04,-1.2,0],b:[1.16,1.2,-.8],ox:66,oy:44},
+ {a:[1.04,1.2,.4],b:[1.16,-.8,-.4],ox:81,oy:45},
+ {a:[1.03,0,.8],b:[1.15,0,-.8],ox:49,oy:52},
+ {a:[1.04,-1,0],b:[1.16,1.2,-.4],ox:38,oy:46},
+ {a:[1.04,1,.6],b:[1.16,-1,-.4],ox:20,oy:40},
+ {a:[1.04,-1,0],b:[1.14,1,-.6],ox:42,oy:42}
+];
+const D=5,T=1.6,N=S.length,TOT=N*D,SPAN=N*D-T-.4;
+const eo=t=>1-Math.pow(1-t,3),ei=t=>t*t*t,es=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=v=>Math.max(0,Math.min(1,v));
+let time=T,target=T,p=0,last=null,cur=0,ready=false,px=0,py=0,sx=0,sy=0,clock=0;
+const segs=[...$("segs").children],room=$("room");
+scs.forEach((s,i)=>s.firstElementChild.style.transformOrigin=`${S[i].ox}% ${S[i].oy}%`);
+const setName=i=>{
+ if(i===cur)return;cur=i;
+ segs.forEach((s,k)=>s.classList.toggle("on",k===i));
+ const old=room.lastElementChild;
+ if(reduce){old.textContent=NAMES[i];return}
+ old.className="out";
+ const n=document.createElement("span");n.textContent=NAMES[i];n.className="in0";room.appendChild(n);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className=""}));
+ setTimeout(()=>{if(old.parentNode)old.remove()},1100);
+};
+// WebGL camera: motion blur through doorways, light bloom, lens breathing, grain. Falls back to the CSS images.
+let GL=(()=>{try{
+ const cv=document.createElement("canvas");cv.className="glc";cv.setAttribute("aria-hidden","true");
+ const g=cv.getContext("webgl",{antialias:false,alpha:false,premultipliedAlpha:false});if(!g)return null;
+ const vs="attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}";
+ const fs=`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform vec2 R,Aa,Ba,Ao,Bo,At,Bt,P;uniform float Az,Bz,M,E,Tm,Hb;
+ vec2 cover(vec2 p,vec2 asp){float r=(R.x/R.y)/(asp.x/asp.y);vec2 s=r>1.?vec2(1.,1./r):vec2(r,1.);return (p-.5)*s+.5;}
+ vec2 xf(vec2 p,vec2 asp,vec2 o,float z,vec2 t){vec2 q=cover(p,asp);return o+(q-o)/z-t;}
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ vec3 tap(sampler2D s,vec2 q){return texture2D(s,clamp(q,.001,.999)).rgb;}
+ void main(){
+  vec2 qa=xf(v,Aa,Ao,Az,At+P*.004);
+  vec3 ca=vec3(0.);float k=E*E*.09;
+  for(int i=0;i<10;i++){float f=float(i)/9.;vec2 q=mix(qa,Ao,f*k);ca+=vec3(texture2D(A,clamp(q+vec2(E*.004*f,0.),.001,.999)).r,tap(A,q).g,texture2D(A,clamp(q-vec2(E*.004*f,0.),.001,.999)).b);}
+  ca/=10.;
+  float d=distance(cover(v,Aa),Ao);ca+=vec3(1.,.86,.62)*E*E*.55*(1.-smoothstep(0.,.55,d));
+  vec3 c=ca;
+  if(M>0.){vec2 qb=xf(v,Ba,Bo,Bz,Bt+P*.004);c=mix(ca,tap(B,qb),M);}
+  float vg=1.-smoothstep(.35,1.15,distance(v,vec2(.5,.48))*1.25);c*=mix(.62,1.,vg);
+  c=mix(c,c*vec3(1.05,1.,.93),.5);
+  c+=(h(v*R+Tm*61.)-.5)*.06;
+  c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.04);
+  gl_FragColor=vec4(c*Hb,1.);
+ }`;
+ const sh=(t,src)=>{const o=g.createShader(t);g.shaderSource(o,src);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));return o};
+ const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,vs));g.attachShader(pr,sh(g.FRAGMENT_SHADER,fs));g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))return null;g.useProgram(pr);
+ const b=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);
+ const al=g.getAttribLocation(pr,"a");g.enableVertexAttribArray(al);g.vertexAttribPointer(al,2,g.FLOAT,false,0,0);
+ const U={};["A","B","R","Aa","Ba","Ao","Bo","At","Bt","P","Az","Bz","M","E","Tm","Hb"].forEach(n=>U[n]=g.getUniformLocation(pr,n));
+ g.uniform1i(U.A,0);g.uniform1i(U.B,1);
+ let failed=false;const tex=imgs.map(im=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);
+  g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+  g.texImage2D(g.TEXTURE_2D,0,g.RGB,1,1,0,g.RGB,g.UNSIGNED_BYTE,new Uint8Array([12,11,10]));return{t,ok:false,asp:[1,1]}});
+ const upload=i=>{const im=imgs[i];if(!im.naturalWidth)return;try{g.bindTexture(g.TEXTURE_2D,tex[i].t);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);tex[i].ok=true;tex[i].asp=[im.naturalWidth,im.naturalHeight]}catch(e){failed=true}};
+ imgs.forEach((im,i)=>{if(im.complete)upload(i);else im.addEventListener("load",()=>upload(i),{once:true})});
+ const fit=()=>{const r=Math.min(devicePixelRatio||1,1.6),w=stage.clientWidth,hh=stage.clientHeight;cv.width=Math.round(w*r);cv.height=Math.round(hh*r);g.viewport(0,0,cv.width,cv.height)};
+ const ro2=new ResizeObserver(fit);ro2.observe(stage);fit();
+ stage.insertBefore(cv,frame);frame.style.visibility="hidden";
+ return(L,tm,ptr)=>{
+  if(failed)throw new Error("texture");if(!L.length)return;
+  const a=L[0],bb=L[1];
+  for(const i of tex)if(!i.ok){const k=tex.indexOf(i);if(imgs[k].complete)upload(k)}
+  g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,tex[a.i].t);
+  g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,tex[(bb||a).i].t);
+  g.uniform2f(U.R,cv.width,cv.height);
+  g.uniform2f(U.Aa,...tex[a.i].asp);g.uniform2f(U.Ao,a.ox,a.oy);g.uniform2f(U.At,a.x,a.y);g.uniform1f(U.Az,a.z);
+  if(bb){g.uniform2f(U.Ba,...tex[bb.i].asp);g.uniform2f(U.Bo,bb.ox,bb.oy);g.uniform2f(U.Bt,bb.x,bb.y);g.uniform1f(U.Bz,bb.z);g.uniform1f(U.M,bb.op)}else g.uniform1f(U.M,0);
+  g.uniform1f(U.E,a.e);g.uniform1f(U.Tm,tm%100);g.uniform2f(U.P,ptr[0],ptr[1]);g.uniform1f(U.Hb,a.op<1&&!bb?a.op:1);
+  g.drawArrays(g.TRIANGLE_STRIP,0,4);
+ };
+}catch(e){return null}})();
+// dust drifting through the light
+const dust=(()=>{if(reduce)return null;const c=document.createElement("canvas");c.className="dust";c.setAttribute("aria-hidden","true");stage.insertBefore(c,$("intro"));const x=c.getContext("2d");
+ const P=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,s:.004+Math.random()*.012,ph:Math.random()*6.28}));
+ const fit=()=>{c.width=stage.clientWidth;c.height=stage.clientHeight};new ResizeObserver(fit).observe(stage);fit();
+ return(tm,push)=>{x.clearRect(0,0,c.width,c.height);for(const q of P){q.y-=q.s*.016;q.x+=Math.sin(tm*.3+q.ph)*.0004+(q.x-.5)*push*.02;if(q.y<-.02||q.x<-.05||q.x>1.05){q.y=1.02;q.x=Math.random()}
+  const a=(.25+.35*Math.sin(tm*1.3+q.ph))*(1-push*.5);x.fillStyle=`rgba(255,226,170,${Math.max(0,a).toFixed(3)})`;x.beginPath();x.arc(q.x*c.width,q.y*c.height,q.r*(1+push*2),0,6.283);x.fill()}};})();
+const render=()=>{
+ let shown=null,fill=0;const LS=[];
+ const br=reduce?0:Math.sin(clock*.6)*.006;
+ for(let i=0;i<N;i++){
+  const t=time-i*D,sc=scs[i],im=imgs[i],s=S[i];
+  if(t<0||t>=D+T){sc.style.opacity=0;continue}
+  const k=es(cl(t/D));
+  let z=s.a[0]+(s.b[0]-s.a[0])*k+br,x=s.a[1]+(s.b[1]-s.a[1])*k,y=s.a[2]+(s.b[2]-s.a[2])*k,op=1,zi=1;
+  if(t<T&&i>0){const e=eo(cl(t/T));z*=1+.3*(1-e);op=cl(t/(T*.75));zi=3}
+  if(t>D&&i<N-1){z*=1+1.6*ei(cl((t-D)/T));zi=2}
+  sc.style.opacity=op;sc.style.zIndex=zi;
+  LS.push({i,zi,op,z,x:(x+sx)/100,y:-(y+sy)/100,ox:s.ox/100,oy:1-s.oy/100,e:t>D&&i<N-1?cl((t-D)/T):0});
+  im.style.transform=`translate3d(${(x+sx).toFixed(3)}%,${(y+sy).toFixed(3)}%,0) scale(${z.toFixed(4)})`;
+  if(t>=T*.45-(i===0?9:0)&&t<D+T*.45){shown=i;fill=cl(t/D)}
+ }
+ if(GL){try{LS.sort((m,n)=>m.zi-n.zi);GL(LS,clock,[sx,sy])}catch(e){GL=null;const c=stage.querySelector(".glc");if(c)c.remove();frame.style.visibility=""}}
+ if(dust){const push=LS.reduce((m,q)=>Math.max(m,q.e),0);dust(clock,push)}
+ if(shown!==null){setName(shown);segs.forEach((g,k)=>g.querySelector("b").style.transform=`scaleX(${k<shown?1:k===shown?fill:0})`)}
+ const io=1-cl(p/.06),oo=cl((p-.9)/.07);
+ $("intro").style.opacity=io;$("intro").firstElementChild.style.transform=`scale(${(1+(1-io)*.12).toFixed(3)})`;
+ $("mark").style.opacity=1-io;document.body.classList.toggle("past",p>.995||b0());
+ const ro=cl((p-.03)/.04)*(1-oo);room.style.opacity=ro;$("bar").style.opacity=ro;
+ const ou=$("outro");ou.style.opacity=oo;ou.style.visibility=oo>.02?"visible":"hidden";
+};
+const b0=()=>walk.getBoundingClientRect().bottom<80;
+const measure=()=>{const b=walk.getBoundingClientRect(),h=walk.offsetHeight-innerHeight;p=cl(-b.top/(h||1));target=T+p*SPAN};
+const loop=ts=>{
+ requestAnimationFrame(loop);
+ if(last===null)last=ts;const dt=Math.min(.05,(ts-last)/1000);last=ts;clock+=dt;
+ if(!ready)return;
+ const b=walk.getBoundingClientRect();if(b.bottom<0||b.top>innerHeight)return;
+ time=reduce?target:time+(target-time)*Math.min(1,dt*5);
+ sx+=(px-sx)*.05;sy+=(py-sy)*.05;
+ render();
+};
+addEventListener("scroll",measure,{passive:true});addEventListener("resize",measure);measure();time=target;
+stage.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||reduce)return;const b=stage.getBoundingClientRect();px=-((e.clientX-b.left)/b.width-.5)*1.4;py=-((e.clientY-b.top)/b.height-.5)*1.4});
+stage.addEventListener("pointerleave",()=>{px=py=0});
+segs.forEach((s,i)=>s.onclick=()=>{const h=walk.offsetHeight-innerHeight,pp=cl((i*D)/SPAN+.001);scrollTo({top:walk.offsetTop+pp*h,behavior:reduce?"auto":"smooth"})});
+let n=0;const go=()=>{if(ready)return;ready=true;render();$("load").classList.add("done")};
+const done=()=>{n++;$("lb").style.transform=`scaleX(${n/N})`;if(n>=N)go()};
+imgs.forEach(im=>{if(im.complete&&im.naturalWidth)done();else{im.addEventListener("load",done,{once:true});im.addEventListener("error",done,{once:true})}});
+setTimeout(go,7000);
+requestAnimationFrame(loop);
+// before / after
+const cmp=$("cmp"),bax=$("bax");bax.addEventListener("input",()=>cmp.style.setProperty("--x",bax.value+"%"));
+// plan draws itself on scroll
+const L=[0,1,2,3].map(i=>$("L"+i));let parts=null;
+const drawPlan=()=>{
+ if(!parts)parts=L.slice(0,3).map(g=>[...g.querySelectorAll("path,rect,circle,ellipse")].map(el=>{let l=900;try{l=Math.ceil(el.getTotalLength())+2}catch(e){}el.style.strokeDasharray=l;return[el,l]}));
+ const b=$("planbox").getBoundingClientRect(),q=reduce?1:cl((innerHeight*.9-b.top)/(b.height*.9));
+ parts.forEach((ps,i)=>{const lp=cl(q*4-i);ps.forEach(([el,l])=>{el.style.strokeDashoffset=l*(1-lp)})});
+ L[3].style.opacity=cl(q*4-3);
+};
+addEventListener("scroll",()=>requestAnimationFrame(drawPlan),{passive:true});drawPlan();
+// mission lights up word by word
+const mw=[...document.querySelectorAll("#mtext span")];const mrun=()=>{const b=$("mtext").getBoundingClientRect(),q=reduce?1:cl((innerHeight*.85-b.top)/(b.height+innerHeight*.35));const k=Math.round(q*mw.length);mw.forEach((w,i)=>w.classList.toggle("on",i<k))};
+addEventListener("scroll",()=>requestAnimationFrame(mrun),{passive:true});mrun();
+const form=$("form"),ok=$("ok"),live=!/claude|anthropic|localhost/.test(location.hostname)&&location.protocol.startsWith("http");
+const say=(m,bad)=>{ok.textContent=m;ok.className=bad?"bad":"";ok.style.display="block"};
+const waText=()=>{const f=new FormData(form);return ["Assalam o Alaikum EMDRA, I'd like a consultation.","Name: "+(f.get("name")||""),"Phone: "+(f.get("phone")||""),"Project: "+(f.get("type")||""),"City: "+(f.get("city")||""),f.get("msg")?"About: "+f.get("msg"):""].filter(Boolean).join("\n")};
+$("fwa").onclick=()=>{const a=document.createElement("a");a.href="https://wa.me/923216519133?text="+encodeURIComponent(waText());a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()};
+form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;
+ if(!live){say("This preview can't send requests. On the live site this goes straight to the studio.");return}
+ const b=$("fsend");b.disabled=true;b.textContent="Sending…";
+ try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(form)).toString()});
+  if(!r.ok)throw 0;form.reset();say("Thank you. Your request has reached the studio, and we'll call you within one working day.")}
+ catch(err){say("Your request didn't send. Please try again, or send it on WhatsApp.",true)}
+ finally{b.disabled=false;b.textContent="Request a consultation"}});
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// menu
+const mb=$("menub"),nav=$("nav");
+mb.onclick=()=>{const o=document.body.classList.toggle("menu");mb.setAttribute("aria-expanded",o);mb.setAttribute("aria-label",o?"Close menu":"Open menu")};
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("menu");mb.setAttribute("aria-expanded","false")}));
+// header turns solid after the walk-through
+const hd=$("hd"),walk=$("walk");
+const hs=()=>hd.classList.toggle("solid",walk.getBoundingClientRect().bottom<90);addEventListener("scroll",hs,{passive:true});hs();
+// services: picture follows the row you point at
+const rows=[...document.querySelectorAll(".srow")],pv=$("spv"),pvi=pv.querySelector("img");
+let on=-1;const pick=i=>{if(i===on)return;on=i;rows.forEach((r,k)=>r.classList.toggle("on",k===i));const src=rows[i].dataset.img;if(src){pv.classList.remove("show");void pv.offsetWidth;pvi.src=src;pvi.alt=rows[i].dataset.alt||"";pv.classList.add("show")}};
+rows.forEach((r,i)=>{r.addEventListener("pointerenter",()=>pick(i));r.addEventListener("focusin",()=>pick(i))});pick(0);
+// projects scroller
+const tr=$("ptrack"),st=d=>tr.scrollBy({left:d*(tr.firstElementChild.getBoundingClientRect().width+24),behavior:reduce?"auto":"smooth"});
+$("pprev").onclick=()=>st(-1);$("pnext").onclick=()=>st(1);
+tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight")st(1);if(e.key==="ArrowLeft")st(-1)});
+// year
+$("yr").textContent=new Date().getFullYear();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
